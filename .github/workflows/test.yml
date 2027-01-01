@@ -1,0 +1,11 @@
+name: Server checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -Wall -Wextra -O2 -pthread -std=c++17 main.cpp -o server
+      - run: python3 check.py 2>requests.log
